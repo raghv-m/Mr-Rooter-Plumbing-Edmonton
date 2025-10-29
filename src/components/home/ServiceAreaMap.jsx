@@ -4,16 +4,16 @@ import { Link } from 'react-router-dom'
 
 const ServiceAreaMap = () => {
   const areas = [
-    { name: 'Edmonton Central', coverage: '100%' },
-    { name: 'Edmonton North', coverage: '100%' },
-    { name: 'Edmonton South', coverage: '100%' },
-    { name: 'Edmonton East', coverage: '100%' },
-    { name: 'Edmonton West', coverage: '100%' },
-    { name: 'St. Albert', coverage: '100%' },
-    { name: 'Sherwood Park', coverage: '100%' },
-    { name: 'Leduc', coverage: '100%' },
-    { name: 'Spruce Grove', coverage: '100%' },
-    { name: 'Fort Saskatchewan', coverage: '100%' },
+    { name: 'Edmonton Central', neighborhoods: 'Downtown, Oliver, Garneau, Strathcona' },
+    { name: 'Edmonton North', neighborhoods: 'Castle Downs, Northgate, Griesbach, Lago Lindo' },
+    { name: 'Edmonton South', neighborhoods: 'Mill Woods, Ellerslie, Summerside, Windermere' },
+    { name: 'Edmonton East', neighborhoods: 'Clareview, Hermitage, Matt Berry, Pilot Sound' },
+    { name: 'Edmonton West', neighborhoods: 'West Edmonton, Jasper Park, Meadowlark, Britannia' },
+    { name: 'St. Albert', neighborhoods: 'Erin Ridge, Lacombe Park, Deer Ridge, Riverside' },
+    { name: 'Sherwood Park', neighborhoods: 'Broadmoor, Lakeland Ridge, Summerwood, Ordze' },
+    { name: 'Leduc', neighborhoods: 'Heritage Hills, Corinthia Park, Southfork, Alexandra' },
+    { name: 'Spruce Grove', neighborhoods: 'Harvest Ridge, Westpointe, Woodhaven, Hilldowns' },
+    { name: 'Fort Saskatchewan', neighborhoods: 'Southfort, Westpark, Southridge, Northwest' },
   ]
 
   return (
@@ -68,7 +68,7 @@ const ServiceAreaMap = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4">
             {areas.map((area, index) => (
               <motion.div
                 key={index}
@@ -76,14 +76,20 @@ const ServiceAreaMap = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: index * 0.05 }}
-                className="flex items-center space-x-3 p-4 bg-white dark:bg-slate-800 rounded-xl shadow-md hover:shadow-lg transition-shadow"
+                className="p-5 bg-white dark:bg-slate-800 rounded-xl shadow-md hover:shadow-lg transition-shadow border-l-4 border-primary-600"
               >
-                <div className="w-10 h-10 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <MapPin className="w-5 h-5 text-primary-600 dark:text-primary-400" />
-                </div>
-                <div className="flex-grow">
-                  <div className="font-semibold text-slate-900 dark:text-white">{area.name}</div>
-                  <div className="text-xs text-slate-500 dark:text-slate-400">{area.coverage} Coverage</div>
+                <div className="flex items-start space-x-3">
+                  <div className="w-10 h-10 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                    <MapPin className="w-5 h-5 text-primary-600 dark:text-primary-400" />
+                  </div>
+                  <div className="flex-grow">
+                    <div className="font-display font-bold text-lg text-slate-900 dark:text-white mb-1">
+                      {area.name}
+                    </div>
+                    <div className="text-sm text-slate-600 dark:text-slate-400">
+                      Including: {area.neighborhoods}
+                    </div>
+                  </div>
                 </div>
               </motion.div>
             ))}

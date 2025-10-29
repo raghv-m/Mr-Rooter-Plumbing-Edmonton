@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Phone, ArrowRight, Star, Shield, Clock } from 'lucide-react'
+import { Phone, ArrowRight, Star, Shield, Clock, Award, CheckCircle } from 'lucide-react'
 import { useState } from 'react'
 import QuoteModal from '../modals/QuoteModal'
 
@@ -17,31 +17,31 @@ const HeroSection = () => {
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="text-center">
-          {/* Trust Bar */}
+          {/* Enhanced Trust Bar with Badges */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="flex flex-wrap items-center justify-center gap-4 mb-8"
+            className="flex flex-wrap items-center justify-center gap-6 mb-8"
           >
-            <div className="flex items-center space-x-1">
+            <div className="flex items-center space-x-1 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full">
               {[...Array(5)].map((_, i) => (
                 <Star key={i} className="w-5 h-5 fill-gold-500 text-gold-500" />
               ))}
               <span className="ml-2 text-white font-semibold">4.8/5 from 347+ Reviews</span>
             </div>
-            <div className="flex items-center space-x-6 text-white">
-              <div className="flex items-center space-x-2">
-                <Shield className="w-5 h-5 text-gold-500" />
-                <span className="text-sm font-semibold">BBB A+</span>
+            <div className="flex items-center space-x-4 text-white">
+              <div className="flex items-center space-x-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full">
+                <Award className="w-5 h-5 text-gold-500" />
+                <span className="text-sm font-bold">BBB A+ Rated</span>
               </div>
-              <div className="flex items-center space-x-2">
+              <div className="flex items-center space-x-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full">
                 <Shield className="w-5 h-5 text-gold-500" />
-                <span className="text-sm font-semibold">Licensed & Insured</span>
+                <span className="text-sm font-bold">Licensed & Insured</span>
               </div>
-              <div className="flex items-center space-x-2">
+              <div className="flex items-center space-x-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full">
                 <Clock className="w-5 h-5 text-gold-500" />
-                <span className="text-sm font-semibold">24/7 Service</span>
+                <span className="text-sm font-bold">24/7 Emergency</span>
               </div>
             </div>
           </motion.div>
@@ -51,7 +51,7 @@ const HeroSection = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-white mb-6 leading-tight"
+            className="font-display font-bold text-4xl sm:text-5xl lg:text-7xl text-white mb-6 leading-tight"
           >
             Edmonton's Most Trusted
             <br />
@@ -60,15 +60,35 @@ const HeroSection = () => {
             </span>
           </motion.h1>
 
-          {/* Subheading */}
-          <motion.p
+          {/* Enhanced Subheading with Intro */}
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
-            className="text-xl sm:text-2xl text-slate-300 mb-12 max-w-3xl mx-auto"
+            className="mb-8 max-w-4xl mx-auto"
           >
-            Flat-Rate Pricing • No Overtime Charges • Done Right Promise Guarantee
-          </motion.p>
+            <p className="text-xl sm:text-2xl text-white font-semibold mb-4">
+              Fast, Reliable Plumbing Service When You Need It Most
+            </p>
+            <p className="text-lg text-slate-300 mb-6">
+              From burst pipes to water heater failures, Edmonton homeowners trust Mr. Rooter for honest pricing,
+              expert service, and guaranteed satisfaction. We arrive in 60-90 minutes and fix it right the first time.
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-4 text-slate-200">
+              <div className="flex items-center space-x-2">
+                <CheckCircle className="w-5 h-5 text-green-400" />
+                <span className="font-semibold">Flat-Rate Pricing</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <CheckCircle className="w-5 h-5 text-green-400" />
+                <span className="font-semibold">No Overtime Charges</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <CheckCircle className="w-5 h-5 text-green-400" />
+                <span className="font-semibold">Done Right Promise™</span>
+              </div>
+            </div>
+          </motion.div>
 
           {/* CTA Buttons */}
           <motion.div

@@ -3,6 +3,7 @@ import SEO from '../components/seo/SEO'
 import { localBusinessSchema } from '../data/schemas'
 import HeroSection from '../components/home/HeroSection'
 import ServicesGrid from '../components/home/ServicesGrid'
+import GuaranteeSection from '../components/home/GuaranteeSection'
 import WhyChooseUs from '../components/home/WhyChooseUs'
 import ServiceAreaMap from '../components/home/ServiceAreaMap'
 import WorkGallery from '../components/home/WorkGallery'
@@ -23,10 +24,11 @@ const HomePage = () => {
       <div className="overflow-hidden">
         <HeroSection />
         <ServicesGrid />
+        <GuaranteeSection />
         <WhyChooseUs />
+        <ReviewsCarousel />
         <ServiceAreaMap />
         <WorkGallery />
-        <ReviewsCarousel />
         <FAQSection />
         <CTABanner />
       </div>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import Header from './Header'
 import Footer from './Footer'
+import Breadcrumbs from '../common/Breadcrumbs'
 
 const Layout = ({ children }) => {
   const [darkMode, setDarkMode] = useState(false)
@@ -30,6 +31,7 @@ const Layout = ({ children }) => {
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
+      <Breadcrumbs />
       <main className="flex-grow pt-20">
         {children}
       </main>
