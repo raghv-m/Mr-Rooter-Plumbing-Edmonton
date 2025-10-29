@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply font-sans text-slate-900 bg-slate-50 antialiased;
+  }
+  
+  /* Dark mode base */
+  .dark body {
+    @apply bg-slate-950 text-slate-50;
+  }
+  
+  /* Premium focus styles */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-primary-600 ring-offset-2 ring-offset-slate-50;
+  }
+  
+  .dark *:focus-visible {
+    @apply ring-offset-slate-950;
+  }
+}
+
+@layer components {
+  /* Premium button styles */
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-6 py-3 text-base font-semibold text-white bg-gradient-to-r from-primary-600 to-primary-700 rounded-lg shadow-md hover:shadow-lg hover:from-primary-700 hover:to-primary-800 transition-all duration-300 transform hover:-translate-y-1;
+  }
+  
+  .btn-accent {
+    @apply inline-flex items-center justify-center px-6 py-3 text-base font-semibold text-white bg-gradient-to-r from-accent-600 to-accent-700 rounded-lg shadow-md hover:shadow-lg hover:from-accent-700 hover:to-accent-800 transition-all duration-300 transform hover:-translate-y-1;
+  }
+  
+  .btn-ghost {
+    @apply inline-flex items-center justify-center px-6 py-3 text-base font-semibold text-primary-600 border-2 border-primary-600 rounded-lg hover:bg-primary-50 transition-all duration-300;
+  }
+  
+  /* Glass morphism card */
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-md border border-slate-200/50 rounded-2xl shadow-glass;
+  }
+  
+  .dark .glass-card {
+    @apply bg-slate-900/80 border-slate-700/50;
+  }
+  
+  /* Premium card */
+  .premium-card {
+    @apply bg-white rounded-2xl shadow-premium hover:shadow-premium-lg transition-all duration-300 transform hover:-translate-y-1;
+  }
+  
+  .dark .premium-card {
+    @apply bg-slate-900 shadow-slate-900/50;
+  }
+  
+  /* Section container */
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24;
+  }
+  
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary-600 to-primary-800 bg-clip-text text-transparent;
+  }
+}
+
+@layer utilities {
+  /* Custom animations */
+  .animate-pulse-ring {
+    animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  @keyframes pulse-ring {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.5;
+      transform: scale(1.05);
+    }
+  }
+  
+  /* Skeleton loading */
+  .skeleton {
+    @apply bg-gradient-to-r from-slate-200 via-slate-300 to-slate-200 bg-[length:200%_100%] animate-shimmer;
+  }
+  
+  .dark .skeleton {
+    @apply from-slate-800 via-slate-700 to-slate-800;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
